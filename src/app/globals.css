@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbfaf5;
+  --foreground: #20271e;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, "Noto Sans", sans-serif;
+}
+
+.arabic {
+  font-family: "Traditional Arabic", "Amiri", "Noto Naskh Arabic", serif;
+}
