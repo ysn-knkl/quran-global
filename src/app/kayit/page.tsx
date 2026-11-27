@@ -13,7 +13,13 @@ export default function RegisterPage() {
     event.preventDefault();
     setMessage("");
     if (!supabase) return setMessage("Supabase yapılandırması eksik.");
-    const { error } = await supabase.auth.signUp({ email, password });
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: window.location.origin,
+      },
+    });
     if (error) setMessage(error.message);
     else setMessage("Kayıt işlemi tamamlandı. E-posta doğrulaması gerekiyorsa doğrulama bağlantısını kontrol edin.");
   };
